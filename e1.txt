@@ -1,0 +1,228 @@
+Control theories commonly used today are classical control theory (also called conventional control theory), modern control theory, and robust control theory. This book
+presents comprehensive treatments of the analysis and design of control systems based
+on the classical control theory and modern control theory.A brief introduction of robust
+control theory is included in Chapter 10.
+Automatic control is essential in any field of engineering and science. Automatic
+control is an important and integral part of space-vehicle systems, robotic systems, modern manufacturing systems, and any industrial operations involving control of temperature, pressure, humidity, flow, etc. It is desirable that most engineers and scientists are
+familiar with theory and practice of automatic control.
+This book is intended to be a text book on control systems at the senior level at a college or university. All necessary background materials are included in the book. Mathematical background materials related to Laplace transforms and vector-matrix analysis
+are presented separately in appendixes.
+Brief Review of Historical Developments of Control Theories and Practices.
+The first significant work in automatic control was James Watt’s centrifugal governor for the speed control of a steam engine in the eighteenth century. Other
+significant works in the early stages of development of control theory were due to
+1
+2 Chapter 1 / Introduction to Control Systems
+Minorsky, Hazen, and Nyquist, among many others. In 1922, Minorsky worked on
+automatic controllers for steering ships and showed how stability could be determined from the differential equations describing the system. In 1932, Nyquist
+developed a relatively simple procedure for determining the stability of closed-loop
+systems on the basis of open-loop response to steady-state sinusoidal inputs. In 1934,
+Hazen, who introduced the term servomechanismsfor position control systems,
+discussed the design of relay servomechanisms capable of closely following a changing input.
+During the decade of the 1940s, frequency-response methods (especially the Bode
+diagram methods due to Bode) made it possible for engineers to design linear closedloop control systems that satisfied performance requirements. Many industrial control
+systems in 1940s and 1950s used PID controllers to control pressure, temperature, etc.
+In the early 1940s Ziegler and Nichols suggested rules for tuning PID controllers, called
+Ziegler–Nichols tuning rules. From the end of the 1940s to the 1950s, the root-locus
+method due to Evans was fully developed.
+The frequency-response and root-locus methods, which are the core of classical control theory, lead to systems that are stable and satisfy a set of more or less arbitrary performance requirements. Such systems are, in general, acceptable but not optimal in any
+meaningful sense. Since the late 1950s, the emphasis in control design problems has been
+shifted from the design of one of many systems that work to the design of one optimal
+system in some meaningful sense.
+As modern plants with many inputs and outputs become more and more complex,
+the description of a modern control system requires a large number of equations. Classical control theory, which deals only with single-input, single-output systems, becomes
+powerless for multiple-input, multiple-output systems. Since about 1960, because the
+availability of digital computers made possible time-domain analysis of complex systems, modern control theory, based on time-domain analysis and synthesis using state
+variables, has been developed to cope with the increased complexity of modern plants
+and the stringent requirements on accuracy, weight, and cost in military, space, and industrial applications.
+During the years from 1960 to 1980, optimal control of both deterministic and stochastic systems, as well as adaptive and learning control of complex systems, were fully
+investigated. From 1980s to 1990s, developments in modern control theory were centered around robust control and associated topics.
+Modern control theory is based on time-domain analysis of differential equation
+systems. Modern control theory made the design of control systems simpler because
+the theory is based on a model of an actual control system. However, the system’s
+stability is sensitive to the error between the actual system and its model. This
+means that when the designed controller based on a model is applied to the actual
+system, the system may not be stable. To avoid this situation, we design the control
+system by first setting up the range of possible errors and then designing the controller in such a way that, if the error of the system stays within the assumed
+range, the designed control system will stay stable. The design method based on this
+principle is called robust control theory.This theory incorporates both the frequencyresponse approach and the time-domain approach.The theory is mathematically very
+complex.
+Section 1–1 / Introduction 3
+Because this theory requires mathematical background at the graduate level, inclusion of robust control theory in this book is limited to introductory aspects only. The
+reader interested in details of robust control theory should take a graduate-level control
+course at an established college or university.
+Definitions. Before we can discuss control systems, some basic terminologies must
+be defined.
+Controlled Variable and Control Signal or Manipulated Variable. The controlled
+variable is the quantity or condition that is measured and controlled.Thecontrol signal
+ormanipulatedvariable is the quantity or condition that is varied by the controller so
+as to affect the value of the controlled variable. Normally, the controlled variable is the
+output of the system.Controlmeans measuring the value of the controlled variable of
+the system and applying the control signal to the system to correct or limit deviation of
+the measured value from a desired value.
+In studying control engineering, we need to define additional terms that are necessary to describe control systems.
+Plants. A plant may be a piece of equipment, perhaps just a set of machine parts
+functioning together, the purpose of which is to perform a particular operation. In this
+book, we shall call any physical object to be controlled (such as a mechanical device, a
+heating furnace, a chemical reactor, or a spacecraft) a plant.
+Processes. The Merriam–Webster Dictionarydefines a process to be a natural, progressively continuing operation or development marked by a series of gradual changes
+that succeed one another in a relatively fixed way and lead toward a particular result or
+end; or an artificial or voluntary, progressively continuing operation that consists of a series of controlled actions or movements systematically directed toward a particular result or end. In this book we shall call any operation to be controlled a process.Examples
+are chemical, economic, and biological processes.
+Systems. A system is a combination of components that act together and perform
+a certain objective. A system need not be physical. The concept of the system can be
+applied to abstract, dynamic phenomena such as those encountered in economics. The
+word system should, therefore, be interpreted to imply physical, biological, economic, and
+the like, systems.
+Disturbances. A disturbance is a signal that tends to adversely affect the value 
+of the output of a system. If a disturbance is generated within the system, it is called
+internal, while an external disturbance is generated outside the system and is 
+an input.
+Feedback Control. Feedback control refers to an operation that, in the presence
+of disturbances, tends to reduce the difference between the output of a system and some
+reference input and does so on the basis of this difference. Here only unpredictable disturbances are so specified, since predictable or known disturbances can always be compensated for within the system.
+4 Chapter 1 / Introduction to Control Systems
+1–2 EXAMPLES OF CONTROL SYSTEMS
+In this section we shall present a few examples of control systems.
+Speed Control System. The basic principle of a Watt’s speed governor for an engine is illustrated in the schematic diagram of Figure 1–1. The amount of fuel admitted
+to the engine is adjusted according to the difference between the desired and the actual
+engine speeds.
+The sequence of actions may be stated as follows: The speed governor is adjusted such that, at the desired speed, no pressured oil will flow into either side of
+the power cylinder. If the actual speed drops below the desired value due to
+disturbance, then the decrease in the centrifugal force of the speed governor causes
+the control valve to move downward, supplying more fuel, and the speed of the
+engine increases until the desired value is reached. On the other hand, if the speed
+of the engine increases above the desired value, then the increase in the centrifugal force of the governor causes the control valve to move upward. This decreases 
+the supply of fuel, and the speed of the engine decreases until the desired value is
+reached.
+In this speed control system, the plant (controlled system) is the engine and the
+controlled variable is the speed of the engine. The difference between the desired
+speed and the actual speed is the error signal.The control signal (the amount of fuel)
+to be applied to the plant (engine) is the actuating signal. The external input to disturb the controlled variable is the disturbance. An unexpected change in the load is
+a disturbance.
+Temperature Control System. Figure 1–2 shows a schematic diagram of temperature control of an electric furnace.The temperature in the electric furnace is measured by a thermometer, which is an analog device.The analog temperature is converted
+Oil under
+pressure
+Power
+cylinder
+Close
+Open
+Pilot
+valve
+Control
+valve
+Fuel
+Engine Load
+Figure 1–1
+Speed control
+system.
+Openmirrors.com
+Section 1–2 / Examples of Control Systems 5
+Thermometer
+Heater
+Interface
+Controller
+Interface Amplifier
+A/D
+converter
+Programmed
+input
+Electric
+furnace
+Relay
+Figure 1–2
+Temperature control
+system.
+to a digital temperature by an A/D converter. The digital temperature is fed to a controller through an interface.This digital temperature is compared with the programmed
+input temperature, and if there is any discrepancy (error), the controller sends out a signal to the heater, through an interface, amplifier, and relay, to bring the furnace temperature to a desired value.
+Business Systems. A business system may consist of many groups. Each task
+assigned to a group will represent a dynamic element of the system. Feedback methods
+of reporting the accomplishments of each group must be established in such a system for
+proper operation. The cross-coupling between functional groups must be made a minimum in order to reduce undesirable delay times in the system. The smaller this crosscoupling, the smoother the flow of work signals and materials will be.
+A business system is a closed-loop system.A good design will reduce the managerial control required. Note that disturbances in this system are the lack of personnel or materials, interruption of communication, human errors, and the like.
+The establishment of a well-founded estimating system based on statistics is mandatory to proper management. It is a well-known fact that the performance of such a system
+can be improved by the use of lead time, or anticipation.
+To apply control theory to improve the performance of such a system, we must represent the dynamic characteristic of the component groups of the system by a relatively simple set of equations.
+Although it is certainly a difficult problem to derive mathematical representations
+of the component groups, the application of optimization techniques to business systems significantly improves the performance of the business system.
+Consider, as an example, an engineering organizational system that is composed of
+major groups such as management, research and development, preliminary design, experiments, product design and drafting, fabrication and assembling, and tesing. These
+groups are interconnected to make up the whole operation.
+Such a system may be analyzed by reducing it to the most elementary set of components necessary that can provide the analytical detail required and by representing the
+dynamic characteristics of each component by a set of simple equations. (The dynamic
+performance of such a system may be determined from the relation between progressive accomplishment and time.)
+6 Chapter 1 / Introduction to Control Systems
+Required
+product
+Management
+Research
+and
+development
+Preliminary
+design
+Experiments
+Product
+design and
+drafting
+Fabrication
+and
+assembling
+Testing
+Product
+Figure 1–3
+Block diagram of an engineering organizational system.
+A functional block diagram may be drawn by using blocks to represent the functional activities and interconnecting signal lines to represent the information or
+product output of the system operation. Figure 1–3 is a possible block diagram for
+this system.
+Robust Control System. The first step in the design of a control system is to
+obtain a mathematical model of the plant or control object. In reality, any model of a
+plant we want to control will include an error in the modeling process.That is, the actual
+plant differs from the model to be used in the design of the control system.
+To ensure the controller designed based on a model will work satisfactorily when
+this controller is used with the actual plant, one reasonable approach is to assume
+from the start that there is an uncertainty or error between the actual plant and its
+mathematical model and include such uncertainty or error in the design process of the
+control system. The control system designed based on this approach is called a robust
+control system.
+Suppose that the actual plant we want to control is  (s)and the mathematical model
+of the actual plant is G(s), that is,
+(s)=actual plant model that has uncertainty ¢(s)
+G(s)=nominal plant model to be used for designing the control system 
+(s)andG(s)may be related by a multiplicative factor such as
+or an additive factor
+or in other forms.
+Since the exact description of the uncertainty or error ¢(s)is unknown, we use an
+estimate of ¢(s)and use this estimate,W(s), in the design of the controller.W(s)is a
+scalar transfer function such that
+where  is the maximum value of  for  and is called the H
+infinity norm of W(s).
+0vq W(jv) W(s)q
+¢(s)q6W(s)q= max
+0vq
+W(jv)
+G
+
+(s) =G(s)+¢(s)
+G
+
+(s) =G(s)[1 + ¢(s)]
+G
+
+G
+
+G
+
+Openmirrors.com
+Section 1–3 / Closed-Loop Control versus Open-Loop Control 7
+Using the small gain theorem, the design procedure here boils down to the determination of the controller K(s)such that the inequality
+is satisfied, where G(s)is the transfer function of the model used in the design process,
+K(s)is the transfer function of the controller, and W(s)is the chosen transfer function
+to approximate ¢(s). In most practical cases, we must satisfy more than one such
+inequality that involves G(s),K(s), and W(s)’s. For example, to guarantee robust stability and robust performance we may require two inequalities, such as
+for robust stability
+for robust performance
+be satisfied. (These inequalities are derived in Section 10–9.) There are many different
+such inequalities that need to be satisfied in many different robust control systems.
+(Robust stability means that the controller K(s)guarantees internal stability of all
+systems that belong to a group of systems that include the system with the actual plant.
+Robust performance means the specified performance is satisfied in all systems that belong to the group.) In this book all the plants of control systems we discuss are assumed
+to be known precisely, except the plants we discuss in Section 10–9 where an introductory aspect of robust control theory is presented
